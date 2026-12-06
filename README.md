@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 1d0175428d56c91125814b91e6564714c649a860c5ceb5ca58717f6164dfdee4 -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 6669446217d4213035dafae25f779d7193c2e0389dd9eda07a87b594d7a518a0 -->
 
 # gd-object-pool
 
@@ -73,7 +73,7 @@ See `LICENSE`.
 
 ## Contributor checks
 
-Install [mise](https://mise.jdx.dev/) and GNU Make, then run:
+Install Mise, then run the declared tasks. [Mise installation](https://mise.jdx.dev/)
 
 ```sh
 mise run setup
@@ -81,6 +81,6 @@ mise run build
 mise run test
 ```
 
-`mise.toml` pins SDK versions. `cookbook.toml` declares the addon package and its real tests; the canonical generated Mise task block uses an exact Cookbook revision from `nicodes/cookbook`. Setup installs the pinned editor, export templates and applicable dependencies. Build creates and verifies the closed addon archive; tests run source checks, native assertions, security checks and the declared packaged integration or browser checks. Packaged tests require the current verified build. Test commands do not run setup or rebuild the addon.
+Setup installs the locked Godot editor. Build creates and verifies the closed add-on ZIP. Tests exercise cache and pool behavior, runner failure controls, and the installed editor lifecycle against the existing ZIP.
 
-`mise run help` lists the available commands. Use `mise run test:lint`, `mise run test:unit`, `mise run test:integration` or `mise run test:security` for an individual group, `mise run fmt` for formatting, and `mise run clean` for declared generated files. Build and test evidence stays in `.artifacts/verification`.
+Use `mise run test:lint`, `mise run test:unit`, `mise run test:integration`, or `mise run test:security` for a focused check. `mise run fmt` formats GDScript. `mise run clean` removes declared generated outputs. `mise run help` lists the available commands.

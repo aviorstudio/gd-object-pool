@@ -2,14 +2,14 @@
 set -euo pipefail
 
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-fixture=$(mktemp -d)
+fixture=$(mktemp -d "$SCRIPT_DIR/.gate-fixtures.XXXXXX")
 trap 'rm -rf "$fixture"' EXIT
 mkdir -p "$fixture/tests"
 
 run_control() {
     local name=$1 expected=$2
     local log="$fixture/$name.log"
-    if python3 "$TOOLS_ROOT/helpers/godot-test.py" --project "$SCRIPT_DIR/.." --program "$fixture/tests/$name.gd" --sentinel "PASS gd-object-pool $name" --timeout 2 >"$log" 2>&1; then
+    if akros godot test --project "$SCRIPT_DIR/.." --script "$fixture/tests/$name.gd" --sentinel "PASS gd-object-pool $name" --timeout 2 >"$log" 2>&1; then
         actual=pass
     else
         actual=fail
@@ -61,7 +61,7 @@ run_control overwritten_failure fail
 run_control parse_failure fail
 run_control hang fail
 
-if python3 "$TOOLS_ROOT/helpers/godot-test.py" --project "$SCRIPT_DIR/.." --program "$fixture/tests/does_not_exist.gd" --sentinel NEVER --timeout 2 >/dev/null 2>&1; then
+if akros godot test --project "$SCRIPT_DIR/.." --script "$fixture/tests/does_not_exist.gd" --sentinel NEVER --timeout 2 >/dev/null 2>&1; then
     echo "Missing-script control unexpectedly passed" >&2
     exit 1
 fi
