@@ -3,6 +3,16 @@ version = 2
 [[recipes]]
 name = "godot-addon"
 path = "addon"
+[workflows]
+ci = "godot-addon"
+merge = "ci"
+
+[workflows.release]
+kind = "godot-addon"
+addon = "@aviorstudio_gd-object-pool"
+environment = "release"
+mode = "plugin"
+resume = true
 
 [merge]
 mode = "auto"
@@ -16,6 +26,3 @@ managed = ["nicodes/komizo/*"]
 name = "Godot Addons"
 kind = "package"
 component = "gd-object-pool"
-
-[workflows]
-ci = "godot-addon"
